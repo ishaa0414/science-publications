@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FlaskConical, Library, BookOpen } from "lucide-react";
+import { Library, BookOpen } from "lucide-react";
 
 export default function AboutSection() {
   return (
@@ -12,14 +12,7 @@ export default function AboutSection() {
 
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 md:grid-cols-2 md:gap-8 lg:gap-16 lg:px-8">
         <div>
-          <span className="border-white/40 bg-white text-ink-black inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm">
-            <span className="bg-lime-spark flex h-4 w-4 items-center justify-center rounded-full">
-              <FlaskConical className="text-ink-black h-2.5 w-2.5" />
-            </span>
-            Who We Are
-          </span>
-
-          <h2 className="font-display mt-6 text-3xl leading-tight font-extrabold sm:text-5xl lg:text-6xl">
+          <h2 className="font-display text-3xl leading-tight font-extrabold sm:text-5xl lg:text-6xl">
             <span className="text-lime-spark block">Built in Jaipur.</span>
             <span className="text-lime-spark block">Trusted Across a</span>
             <span className="text-white-plate block">Generation of</span>

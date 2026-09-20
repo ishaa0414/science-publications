@@ -113,7 +113,8 @@ export default function WhyUsSection() {
               className="relative col-span-1 flex min-h-[220px] flex-col overflow-hidden rounded-2xl bg-cover bg-center p-6 sm:col-span-2"
               style={{ backgroundImage: "url(/images/whatsets2.png)" }}
             >
-              <div className="from-ink-black/85 pointer-events-none absolute inset-0 bg-gradient-to-t via-black/30 to-transparent" />
+              <div className="from-ink-black/90 pointer-events-none absolute inset-0 bg-gradient-to-b via-black/50 to-transparent" />
+              <div className="from-ink-black/70 pointer-events-none absolute inset-0 bg-gradient-to-t to-transparent" />
               <div className="relative flex flex-1 flex-col">
                 <h3 className="text-white max-w-xs text-lg leading-snug font-bold">
                   A Network That Knows Us
@@ -132,7 +133,7 @@ export default function WhyUsSection() {
               style={{ backgroundImage: "url(/images/whatsets3.png)" }}
             >
               <div className="relative flex flex-1 flex-col">
-                <h3 className="font-display text-ink-black text-lg leading-snug font-bold">
+                <h3 className="text-ink-black text-lg leading-snug font-bold">
                   Trusted by Educators
                 </h3>
                 <p className="text-ink-black/70 mt-2 text-sm leading-relaxed">
