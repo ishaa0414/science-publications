@@ -2,31 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   BookOpen,
   Info,
   ClipboardList,
-  MessageSquareText,
-  Smile,
-  Sparkles,
-  GraduationCap,
-  Atom,
-  Baby,
-  Hash,
-  PenLine,
-  Music,
-  Calculator,
   FlaskConical,
-  BookMarked,
-  Languages,
-  Microscope,
-  Globe,
-  Triangle,
-  Leaf,
+  GraduationCap,
   ArrowRight,
   Mail,
   FileText,
   Download,
+  PenLine,
   type LucideIcon,
 } from "lucide-react";
 import BookCoverCard from "@/components/ui/BookCoverCard";
@@ -35,8 +22,13 @@ type Book = {
   title: string;
   meta: string;
   subject: string;
-  colorClass: string;
-  icon: LucideIcon;
+  image?: string;
+  colorClass?: string;
+};
+
+type ClassTable = {
+  headers: string[];
+  rows: string[][];
 };
 
 type GradeRange = {
@@ -44,175 +36,242 @@ type GradeRange = {
   label: string;
   icon: LucideIcon;
   description: string;
+  totalNote?: string;
+  table?: ClassTable;
   books: Book[];
 };
 
 const gradeRanges: GradeRange[] = [
   {
-    id: "nursery-prep",
-    label: "Nursery & Prep",
-    icon: Smile,
+    id: "class-12-practical",
+    label: "Class 12 Practical Records",
+    icon: FlaskConical,
     description:
-      "Early language, numbers, and activity books for Nursery, LKG, and UKG.",
+      "Practical record books for Class XII Science, based on the latest NCERT syllabus — available in both Hindi and English medium.",
     books: [
       {
-        title: "My First Words",
-        meta: "Nursery",
-        subject: "English",
-        colorClass: "bg-[#d6497a]",
-        icon: Baby,
+        title: "Practical Biology",
+        meta: "Class XII · English Medium",
+        subject: "Biology",
+        image: "/images/practical-biology-english.jpeg",
       },
       {
-        title: "Numbers All Around",
-        meta: "Prep",
-        subject: "Mathematics",
-        colorClass: "bg-cobalt-band",
-        icon: Hash,
+        title: "जीव विज्ञान (Practical Biology)",
+        meta: "Class XII · Hindi Medium",
+        subject: "Biology",
+        image: "/images/practical-biology-hindi.jpeg",
       },
       {
-        title: "Little Strokes",
-        meta: "Handwriting",
-        subject: "Handwriting",
-        colorClass: "bg-forest-ink",
-        icon: PenLine,
+        title: "प्रायोगिक जीव विज्ञान (Practical Biology)",
+        meta: "Class XII · Hindi Medium",
+        subject: "Biology",
+        image: "/images/practical-biology-hindi-2.jpeg",
       },
       {
-        title: "Rhymes & Rhythms",
-        meta: "Nursery",
-        subject: "English Rhymes",
-        colorClass: "bg-marigold",
-        icon: Music,
+        title: "Practical Chemistry",
+        meta: "Class XII · English Medium",
+        subject: "Chemistry",
+        image: "/images/practical-chemistry-english.jpeg",
+      },
+      {
+        title: "प्रायोगिक रसायन विज्ञान (Practical Chemistry)",
+        meta: "Class XII · Hindi Medium",
+        subject: "Chemistry",
+        image: "/images/practical-chemistry-hindi.jpeg",
+      },
+      {
+        title: "रसायन विज्ञान (Chemistry Practical Note Book)",
+        meta: "Class XII · Hindi Medium",
+        subject: "Chemistry",
+        image: "/images/practical-chemistry-hindi-2.jpeg",
+      },
+      {
+        title: "रसायन विज्ञान (Chemistry Practical Note Book)",
+        meta: "Class XII · Hindi Medium",
+        subject: "Chemistry",
+        image: "/images/practical-chemistry-hindi-3.jpeg",
+      },
+      {
+        title: "Practical Physics",
+        meta: "Class XII · English Medium",
+        subject: "Physics",
+        image: "/images/practical-physics-english.jpeg",
+      },
+      {
+        title: "भौतिक विज्ञान (Practical Physics)",
+        meta: "Class XII · Hindi Medium",
+        subject: "Physics",
+        image: "/images/practical-physics-hindi.jpeg",
+      },
+      {
+        title: "भौतिक विज्ञान (Physics Practical Note Book)",
+        meta: "Class XII · Hindi Medium",
+        subject: "Physics",
+        image: "/images/practical-physics-hindi-2.jpeg",
+      },
+      {
+        title: "भौतिक विज्ञान (Physics Practical Note Book)",
+        meta: "Class XII · Hindi Medium",
+        subject: "Physics",
+        image: "/images/practical-physics-hindi-3.jpeg",
       },
     ],
   },
   {
-    id: "grades-1-4",
-    label: "Grades 1–4",
-    icon: Sparkles,
+    id: "examination-idea",
+    label: "Examination Idea Series",
+    icon: ClipboardList,
     description:
-      "Primary titles across core subjects — one of our strongest categories.",
+      "Our flagship exam-prep series, published for 40 years — quick chapter reviews, chapterwise Q&A, and previous years' board questions with solutions. Available for Class X and XII in Hindi and English medium.",
     books: [
       {
-        title: "SP English Reader",
-        meta: "Grade 1",
-        subject: "English",
-        colorClass: "bg-[#8ea63c]",
-        icon: BookOpen,
-      },
-      {
-        title: "SP Mathematics",
-        meta: "Grade 2",
+        title: "Examination Idea: Mathematics",
+        meta: "Class X · English Medium",
         subject: "Mathematics",
-        colorClass: "bg-cobalt-band",
-        icon: Calculator,
+        image: "/images/examination-idea-mathematics-class-10-english.jpeg",
       },
       {
-        title: "SP General Science",
-        meta: "Grade 3",
+        title: "Examination Idea: Science",
+        meta: "Class X · English Medium",
         subject: "Science",
-        colorClass: "bg-cobalt-deep",
-        icon: FlaskConical,
+        image: "/images/examination-idea-science-class-10-english.jpeg",
       },
       {
-        title: "SP Hindi Pathmala",
-        meta: "Grade 4",
+        title: "Examination Idea: Social Science",
+        meta: "Class X · English Medium",
+        subject: "Social Science",
+        image: "/images/examination-idea-social-science-class-10-english.jpeg",
+      },
+      {
+        title: "Examination Idea: English",
+        meta: "Class X · Hindi Medium",
+        subject: "English",
+        image: "/images/examination-idea-english-class-10-hindi.jpeg",
+      },
+      {
+        title: "Examination Idea: हिन्दी",
+        meta: "Class X · Hindi Medium",
         subject: "Hindi",
-        colorClass: "bg-marigold",
-        icon: BookMarked,
+        image: "/images/examination-idea-hindi-class-10.jpeg",
+      },
+      {
+        title: "Examination Idea: गणित (Mathematics)",
+        meta: "Class X · Hindi Medium",
+        subject: "Mathematics",
+        image: "/images/examination-idea-mathematics-class-10-hindi.jpeg",
+      },
+      {
+        title: "Examination Idea: संस्कृत (Sanskrit)",
+        meta: "Class X · Hindi Medium",
+        subject: "Sanskrit",
+        image: "/images/examination-idea-sanskrit-class-10.jpeg",
+      },
+      {
+        title: "Examination Idea: विज्ञान (Science)",
+        meta: "Class X · Hindi Medium",
+        subject: "Science",
+        image: "/images/examination-idea-science-class-10-hindi.jpeg",
+      },
+      {
+        title: "Examination Idea: सामाजिक विज्ञान (Social Science)",
+        meta: "Class X · Hindi Medium",
+        subject: "Social Science",
+        image: "/images/examination-idea-social-science-class-10-hindi.jpeg",
+      },
+      {
+        title: "Examination Idea: Biology",
+        meta: "Class XII · English Medium",
+        subject: "Biology",
+        image: "/images/examination-idea-biology-class-12-english.jpeg",
+      },
+      {
+        title: "Examination Idea: Chemistry",
+        meta: "Class XII · English Medium",
+        subject: "Chemistry",
+        image: "/images/examination-idea-chemistry-class-12-english.jpeg",
+      },
+      {
+        title: "Examination Idea: Mathematics",
+        meta: "Class XII · English Medium",
+        subject: "Mathematics",
+        image: "/images/examination-idea-mathematics-class-12-english.jpeg",
+      },
+      {
+        title: "Examination Idea: Physics",
+        meta: "Class XII · English Medium",
+        subject: "Physics",
+        image: "/images/examination-idea-physics-class-12-english.jpeg",
+      },
+      {
+        title: "Examination Idea: जीव विज्ञान (Biology)",
+        meta: "Class XII · Hindi Medium",
+        subject: "Biology",
+        image: "/images/examination-idea-biology-class-12-hindi.jpeg",
+      },
+      {
+        title: "Examination Idea: रसायन विज्ञान (Chemistry)",
+        meta: "Class XII · Hindi Medium",
+        subject: "Chemistry",
+        image: "/images/examination-idea-chemistry-class-12-hindi.jpeg",
+      },
+      {
+        title: "Examination Idea: Compulsory English",
+        meta: "Class XII · Hindi Medium",
+        subject: "English",
+        image: "/images/examination-idea-compulsory-english-class-12.jpeg",
+      },
+      {
+        title: "Examination Idea: अनिवार्य हिन्दी (Hindi)",
+        meta: "Class XII · Hindi Medium",
+        subject: "Hindi",
+        image: "/images/examination-idea-hindi-class-12.jpeg",
+      },
+      {
+        title: "Examination Idea: भौतिक विज्ञान (Physics)",
+        meta: "Class XII · Hindi Medium",
+        subject: "Physics",
+        image: "/images/examination-idea-physics-class-12-hindi.jpeg",
+      },
+      {
+        title: "Examination Idea: गणित (Mathematics)",
+        meta: "Class XII · Hindi Medium",
+        subject: "Mathematics",
+        image: "/images/examination-idea-mathematics-class-12-hindi.jpeg",
       },
     ],
   },
   {
-    id: "grades-5-7",
-    label: "Grades 5–7",
+    id: "my-tutor",
+    label: "MY TUTOR – Skill Book Series",
     icon: GraduationCap,
     description:
-      "Middle grade titles bridging primary and secondary education.",
+      "A structured, class-wise skill book series for early childhood education across Nursery, LKG, and UKG — covering Hindi, English, and Maths in all three classes, with EVS added at the UKG level.",
     books: [
-      {
-        title: "SP English Language",
-        meta: "Grade 5",
-        subject: "English",
-        colorClass: "bg-[#3d9a94]",
-        icon: Languages,
-      },
-      {
-        title: "SP Mathematics",
-        meta: "Grade 6",
-        subject: "Mathematics",
-        colorClass: "bg-cobalt-deep",
-        icon: Calculator,
-      },
-      {
-        title: "SP Science",
-        meta: "Grade 7",
-        subject: "Science",
-        colorClass: "bg-forest-ink",
-        icon: Microscope,
-      },
-      {
-        title: "SP Social Science",
-        meta: "Grade 6",
-        subject: "Social Science",
-        colorClass: "bg-mustard-pop",
-        icon: Globe,
-      },
+      { title: "MY TUTOR: Hindi Skill Book 1", meta: "Nursery", subject: "Hindi", image: "/images/my-tutor-hindi-1.jpg" },
+      { title: "MY TUTOR: Hindi Skill Book 2", meta: "Nursery", subject: "Hindi", image: "/images/my-tutor-hindi-2.jpg" },
+      { title: "MY TUTOR: Hindi Skill Book 3", meta: "Nursery", subject: "Hindi", image: "/images/my-tutor-hindi-3.jpg" },
+      { title: "MY TUTOR: Hindi Skill Book 4", meta: "LKG", subject: "Hindi", image: "/images/my-tutor-hindi-4.jpg" },
+      { title: "MY TUTOR: Hindi Skill Book 5", meta: "LKG", subject: "Hindi", image: "/images/my-tutor-hindi-5.jpg" },
+      { title: "MY TUTOR: Hindi Skill Book 6", meta: "LKG", subject: "Hindi", image: "/images/my-tutor-hindi-6.jpg" },
+      { title: "MY TUTOR: Hindi Skill Book 7", meta: "UKG", subject: "Hindi", image: "/images/my-tutor-hindi-7.jpg" },
+      { title: "MY TUTOR: Hindi Skill Book 8", meta: "UKG", subject: "Hindi", image: "/images/my-tutor-hindi-8.jpg" },
+      { title: "MY TUTOR: Hindi Skill Book 9", meta: "UKG", subject: "Hindi", image: "/images/my-tutor-hindi-9.jpg" },
+      { title: "MY TUTOR: English Skill Book 1", meta: "Nursery", subject: "English", image: "/images/my-tutor-english-1.jpg" },
+      { title: "MY TUTOR: English Skill Book 2", meta: "Nursery", subject: "English", image: "/images/my-tutor-english-2.jpg" },
+      { title: "MY TUTOR: English Skill Book 3", meta: "LKG", subject: "English", image: "/images/my-tutor-english-3.jpg" },
+      { title: "MY TUTOR: English Skill Book 4", meta: "LKG", subject: "English", image: "/images/my-tutor-english-4.jpg" },
+      { title: "MY TUTOR: English Skill Book 5", meta: "LKG", subject: "English", image: "/images/my-tutor-english-5.jpg" },
+      { title: "MY TUTOR: English Skill Book 5(A)", meta: "UKG", subject: "English", image: "/images/my-tutor-english-5a.jpg" },
+      { title: "MY TUTOR: English Skill Book VI", meta: "UKG", subject: "English", image: "/images/my-tutor-english-6.jpg" },
+      { title: "MY TUTOR: Maths Skill Book 1", meta: "Nursery", subject: "Maths", image: "/images/my-tutor-maths-1.jpg" },
+      { title: "MY TUTOR: Maths Skill Book 2", meta: "Nursery", subject: "Maths", image: "/images/my-tutor-maths-2.jpg" },
+      { title: "MY TUTOR: Maths Skill Book 3", meta: "Nursery", subject: "Maths", image: "/images/my-tutor-maths-3.jpg" },
+      { title: "MY TUTOR: Maths Skill Book 4", meta: "LKG", subject: "Maths", image: "/images/my-tutor-maths-4.jpg" },
+      { title: "MY TUTOR: Maths Skill Book 5", meta: "LKG", subject: "Maths", image: "/images/my-tutor-maths-5.jpg" },
+      { title: "MY TUTOR: Maths Skill Book 6", meta: "UKG", subject: "Maths", image: "/images/my-tutor-maths-6.jpg" },
+      { title: "MY TUTOR: Maths Skill Book 7", meta: "UKG", subject: "Maths", image: "/images/my-tutor-maths-7.jpg" },
+      { title: "MY TUTOR: EVS Skill Book", meta: "UKG", subject: "Environmental Studies", image: "/images/my-tutor-evs-1.jpg" },
     ],
-  },
-  {
-    id: "grades-8-12",
-    label: "Grades 8–12",
-    icon: Atom,
-    description:
-      "Senior secondary titles built for subject mastery and board exam preparation.",
-    books: [
-      {
-        title: "SP Physics",
-        meta: "Grade 11",
-        subject: "Physics",
-        colorClass: "bg-[#4c2a72]",
-        icon: Triangle,
-      },
-      {
-        title: "SP Chemistry",
-        meta: "Grade 12",
-        subject: "Chemistry",
-        colorClass: "bg-[#1f6f6a]",
-        icon: FlaskConical,
-      },
-      {
-        title: "SP Mathematics",
-        meta: "Grade 10",
-        subject: "Mathematics",
-        colorClass: "bg-cobalt-deep",
-        icon: Calculator,
-      },
-      {
-        title: "SP Biology",
-        meta: "Grade 9",
-        subject: "Biology",
-        colorClass: "bg-forest-ink",
-        icon: Leaf,
-      },
-    ],
-  },
-];
-
-const steps = [
-  {
-    icon: BookOpen,
-    number: 1,
-    text: "Browse by grade range",
-  },
-  {
-    icon: ClipboardList,
-    number: 2,
-    text: "Note the titles you need",
-  },
-  {
-    icon: MessageSquareText,
-    number: 3,
-    text: "Send us an enquiry — we respond same day",
   },
 ];
 
@@ -227,11 +286,11 @@ export default function CatalogPage() {
   return (
     <div className="bg-cream">
       <section className="relative overflow-hidden">
-        <div className="bg-lime-spark/50 pointer-events-none absolute -top-10 -left-24 h-72 w-72 rounded-full blur-2xl" />
-        <div className="bg-lavender-mist/50 pointer-events-none absolute right-0 bottom-0 h-56 w-56 translate-x-1/3 translate-y-1/3 rounded-full blur-2xl" />
-        <div className="pointer-events-none absolute top-8 left-4 grid grid-cols-3 gap-2.5">
+        <div className="bg-lime-spark/25 pointer-events-none absolute -top-16 -left-24 h-80 w-80 rounded-full blur-3xl" />
+        <div className="bg-lavender-mist/30 pointer-events-none absolute right-0 bottom-0 h-64 w-64 translate-x-1/3 translate-y-1/3 rounded-full blur-3xl" />
+        <div className="pointer-events-none absolute top-10 right-10 grid grid-cols-3 gap-2.5">
           {Array.from({ length: 9 }).map((_, i) => (
-            <span key={i} className="bg-ink-black/15 h-1 w-1 rounded-full" />
+            <span key={i} className="bg-maroon-plate/20 h-1 w-1 rounded-full" />
           ))}
         </div>
 
@@ -242,14 +301,16 @@ export default function CatalogPage() {
               Our Catalog
             </span>
 
-            <h1 className="font-display mt-6 text-4xl leading-[1.05] font-extrabold sm:text-5xl">
-              <span className="text-ink-black block">200+ Titles.</span>
-              <span className="text-lime-spark block">Every Grade.</span>
+            <h1 className="font-display text-ink-black mt-6 text-4xl leading-[1.05] font-extrabold sm:text-5xl">
+              200+ Titles.
+              <br />
+              Every Category.
+              <br />
               <span className="text-maroon-plate block">One Publisher.</span>
             </h1>
 
             <p className="text-sage-mute mt-6 max-w-md text-base leading-relaxed sm:text-lg">
-              Browse by grade range. For pricing or bulk orders — send us an
+              Browse by category. For pricing or bulk orders — send us an
               enquiry and we&apos;ll get back to you the same day.
             </p>
 
@@ -260,104 +321,42 @@ export default function CatalogPage() {
           </div>
 
           <div className="relative mx-auto hidden h-72 w-full max-w-md md:block">
-            <Atom
-              className="text-ink-black absolute top-0 right-0"
-              style={{ width: 44, height: 44 }}
-              strokeWidth={1.5}
-            />
-            <span className="text-lime-spark absolute right-16 bottom-0 text-2xl" aria-hidden>
-              ✦
-            </span>
-
-            <div className="absolute top-6 left-0 flex -rotate-6">
-              <div className="bg-[#d6497a] flex h-52 w-36 flex-col justify-between rounded-lg p-3 shadow-lg">
-                <Baby className="text-white/30 h-10 w-10" strokeWidth={1.5} />
-                <div>
-                  <p className="text-white-plate text-sm font-extrabold uppercase">
-                    My First Words
-                  </p>
-                  <p className="text-white-plate/70 text-[10px] uppercase">
-                    Nursery
-                  </p>
-                </div>
-              </div>
+            <div className="border-silver-border absolute top-6 left-0 h-56 w-40 -rotate-6 overflow-hidden rounded-lg border shadow-lg">
+              <Image
+                src="/images/practical-physics-english.jpeg"
+                alt="Practical Physics, Class XII"
+                fill
+                sizes="160px"
+                className="object-cover object-right"
+              />
             </div>
 
-            <div className="absolute top-2 left-24 flex -rotate-1">
-              <div className="bg-marigold flex h-56 w-36 flex-col justify-between rounded-lg p-3 shadow-lg">
-                <Hash className="text-white/30 h-10 w-10" strokeWidth={1.5} />
-                <div>
-                  <p className="text-white-plate text-sm font-extrabold uppercase">
-                    Mathematics
-                  </p>
-                  <p className="text-white-plate/70 text-[10px] uppercase">
-                    Class 2
-                  </p>
-                </div>
-              </div>
+            <div className="border-silver-border absolute top-2 left-28 h-60 w-40 -rotate-1 overflow-hidden rounded-lg border shadow-lg">
+              <Image
+                src="/images/practical-chemistry-english.jpeg"
+                alt="Practical Chemistry, Class XII"
+                fill
+                sizes="160px"
+                className="object-cover object-right"
+              />
             </div>
 
-            <div className="absolute top-0 left-48 flex rotate-2">
-              <div className="bg-forest-ink flex h-60 w-36 flex-col justify-between rounded-lg p-3 shadow-lg">
-                <Microscope className="text-white/30 h-10 w-10" strokeWidth={1.5} />
-                <div>
-                  <p className="text-white-plate text-sm font-extrabold uppercase">
-                    Science
-                  </p>
-                  <p className="text-white-plate/70 text-[10px] uppercase">
-                    Class 7
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="absolute top-4 left-[17rem] flex rotate-6">
-              <div className="bg-[#4c2a72] flex h-56 w-36 flex-col justify-between rounded-lg p-3 shadow-lg">
-                <Triangle className="text-white/30 h-10 w-10" strokeWidth={1.5} />
-                <div>
-                  <p className="text-white-plate text-sm font-extrabold uppercase">
-                    Physics
-                  </p>
-                  <p className="text-white-plate/70 text-[10px] uppercase">
-                    Class 11
-                  </p>
-                </div>
-              </div>
+            <div className="border-silver-border absolute top-0 left-56 h-64 w-40 rotate-4 overflow-hidden rounded-lg border shadow-lg">
+              <Image
+                src="/images/practical-biology-english.jpeg"
+                alt="Practical Biology, Class XII"
+                fill
+                sizes="160px"
+                className="object-cover object-right"
+              />
             </div>
           </div>
         </div>
       </section>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-maroon-plate text-lg font-bold">How to Order</h2>
-        <div className="mt-4 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-          {steps.map((step, i) => {
-            const Icon = step.icon;
-            return (
-              <div key={step.number} className="flex flex-1 items-center gap-3">
-                <div className="border-silver-border flex flex-1 items-center gap-3 rounded-lg border bg-white px-4 py-3">
-                  <span className="bg-lavender-mist/25 text-maroon-plate flex h-9 w-9 flex-none items-center justify-center rounded-lg">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <span className="bg-maroon-plate text-white-plate flex h-5 w-5 flex-none items-center justify-center rounded-full text-[11px] font-bold">
-                    {step.number}
-                  </span>
-                  <p className="text-ink-black text-sm font-medium">
-                    {step.text}
-                  </p>
-                </div>
-                {i < steps.length - 1 && (
-                  <span className="text-lavender-mist hidden text-lg sm:block" aria-hidden>
-                    ⇢
-                  </span>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
         <nav
-          aria-label="Grade range filter"
+          aria-label="Category filter"
           className="border-silver-border mt-8 flex w-fit flex-wrap gap-1 rounded-full border bg-white p-1"
         >
           <button
@@ -415,15 +414,55 @@ export default function CatalogPage() {
                   </button>
                 </div>
 
+                {range.table && (
+                  <div className="border-silver-border mt-6 overflow-hidden rounded-lg border bg-white">
+                    {range.totalNote && (
+                      <p className="text-ink-black border-silver-border border-b px-4 py-2.5 text-sm font-semibold">
+                        {range.totalNote}
+                      </p>
+                    )}
+                    <div className="overflow-x-auto">
+                      <table className="w-full min-w-[420px] text-left text-sm">
+                        <thead>
+                          <tr className="bg-lavender-mist/15">
+                            {range.table.headers.map((header) => (
+                              <th
+                                key={header}
+                                className="text-maroon-plate px-4 py-2.5 font-semibold"
+                              >
+                                {header}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {range.table.rows.map((row) => (
+                            <tr key={row[0]} className="border-silver-border/70 border-t">
+                              {row.map((cell, i) => (
+                                <td
+                                  key={i}
+                                  className={`px-4 py-2.5 ${i === 0 ? "text-ink-black font-semibold" : "text-sage-mute"}`}
+                                >
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+
                 <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                   {range.books.map((book) => (
                     <BookCoverCard
-                      key={book.title + book.meta}
+                      key={book.image ?? book.title}
                       title={book.title}
                       meta={book.meta}
                       subject={book.subject}
+                      image={book.image}
                       colorClass={book.colorClass}
-                      icon={book.icon}
                     />
                   ))}
                 </div>

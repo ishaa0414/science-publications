@@ -44,12 +44,7 @@ export default function Hero() {
       />
 
       <div className="relative flex min-h-0 flex-3 w-full flex-col justify-center px-6 py-8 sm:px-8 md:w-[42%] md:flex-none md:justify-center md:px-10 md:py-0 lg:px-16">
-        <div className="border-silver-border bg-white-plate text-midnight-ink inline-flex w-fit items-center gap-2 border px-3 py-1.5 text-xs font-medium sm:px-4 sm:text-sm">
-          <span aria-hidden>📍</span>
-          Est. 1983 &middot; Jaipur, Rajasthan
-        </div>
-
-        <h1 className="font-display text-ink-black relative mt-5 text-4xl leading-tight font-bold sm:mt-6 sm:text-5xl md:text-3xl lg:text-5xl">
+        <h1 className="font-display text-ink-black relative text-4xl leading-tight font-bold sm:text-5xl md:text-3xl lg:text-5xl">
           Four Decades of{" "}
           <span
             className="text-lavender-mist relative inline-block align-top text-2xl sm:text-3xl md:text-xl lg:text-3xl"

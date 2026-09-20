@@ -4,7 +4,6 @@ import StatsSection from "@/components/sections/StatsSection";
 import AboutSection from "@/components/sections/AboutSection";
 import WhyUsSection from "@/components/sections/WhyUsSection";
 import CatalogSection from "@/components/sections/CatalogSection";
-import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import CTASection from "@/components/sections/CTASection";
 
 export const metadata: Metadata = {
@@ -24,8 +23,6 @@ export default function HomePage() {
       <AboutSection />
       <WhyUsSection />
       <CatalogSection />
-      <hr className="border-silver-border" />
-      <TestimonialsSection />
       <CTASection />
     </>
   );

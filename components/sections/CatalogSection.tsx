@@ -1,49 +1,45 @@
 import Link from "next/link";
-import {
-  BookOpen,
-  Baby,
-  Pencil,
-  BookMarked,
-  GraduationCap,
-  ArrowRight,
-} from "lucide-react";
+import Image from "next/image";
+import { BookOpen, ArrowRight } from "lucide-react";
 
 type GradeCard = {
   cardBg: string;
-  iconBg: string;
-  icon: typeof Baby;
+  accent: string;
   heading: string;
   body: string;
+  covers: { src: string; alt: string }[];
 };
 
 const gradeCards: GradeCard[] = [
   {
     cardBg: "#F3E8F0",
-    iconBg: "#C47EB5",
-    icon: Baby,
-    heading: "Nursery & Prep",
-    body: "Foundational language, numbers, and activity books for Nursery, LKG, and UKG.",
-  },
-  {
-    cardBg: "#FDF0E6",
-    iconBg: "#E8823A",
-    icon: Pencil,
-    heading: "Grades 1–4",
-    body: "Primary titles across all core subjects — one of our strongest and most active categories.",
-  },
-  {
-    cardBg: "#EBF5EE",
-    iconBg: "#5AB876",
-    icon: BookMarked,
-    heading: "Grades 5–7",
-    body: "Middle grade titles to support the bridge between primary and secondary education.",
+    accent: "#780016",
+    heading: "Class 12 Practical Records",
+    body: "Practical record books for Biology, Chemistry, and Physics — based on the latest NCERT syllabus, in Hindi and English medium.",
+    covers: [
+      { src: "/images/practical-chemistry-english.jpeg", alt: "Practical Chemistry, Class XII" },
+      { src: "/images/practical-biology-english.jpeg", alt: "Practical Biology, Class XII" },
+    ],
   },
   {
     cardBg: "#E8EEF8",
-    iconBg: "#5B82C4",
-    icon: GraduationCap,
-    heading: "Grades 8–12",
-    body: "Senior secondary and board exam titles — built for students who need to perform.",
+    accent: "#5B82C4",
+    heading: "Examination Idea Series",
+    body: "Our flagship exam-prep series for Class X and XII, published for 40 years — every core subject, in Hindi and English medium.",
+    covers: [
+      { src: "/images/examination-idea-mathematics-class-10-english.jpeg", alt: "Examination Idea: Mathematics, Class X" },
+      { src: "/images/examination-idea-biology-class-12-english.jpeg", alt: "Examination Idea: Biology, Class XII" },
+    ],
+  },
+  {
+    cardBg: "#EAF3EA",
+    accent: "#254f1a",
+    heading: "MY TUTOR – Skill Book Series",
+    body: "A class-wise skill book series for early childhood education — Hindi, English, Maths, and EVS across Nursery, LKG, and UKG. 24 books in all.",
+    covers: [
+      { src: "/images/my-tutor-hindi-1.jpg", alt: "MY TUTOR: Hindi Skill Book 1" },
+      { src: "/images/my-tutor-maths-1.jpg", alt: "MY TUTOR: Maths Skill Book 1" },
+    ],
   },
 ];
 
@@ -72,38 +68,49 @@ export default function CatalogSection() {
           </h2>
 
           <p className="text-sage-mute mt-6 max-w-sm text-base">
-            Browse by grade range. All titles are available on request — our
+            Browse by category. All titles are available on request — our
             team typically responds the same day.
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {gradeCards.map((card) => {
-            const Icon = card.icon;
-            return (
-              <div
-                key={card.heading}
-                className="relative rounded-xl border p-6"
-                style={{ backgroundColor: card.cardBg, borderColor: `${card.iconBg}40` }}
-              >
-                <span
-                  className="mb-6 flex h-14 w-14 items-center justify-center rounded-full sm:h-20 sm:w-20"
-                  style={{ backgroundColor: card.iconBg }}
-                >
-                  <Icon className="text-white-plate h-7 w-7 sm:h-10 sm:w-10" />
-                </span>
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {gradeCards.map((card) => (
+            <div
+              key={card.heading}
+              className="relative flex flex-col gap-6 rounded-xl border p-8 sm:flex-row sm:items-center sm:justify-between"
+              style={{ backgroundColor: card.cardBg, borderColor: `${card.accent}40` }}
+            >
+              <div className="flex-1">
                 <h3
-                  className="mt-2 text-xl font-bold"
-                  style={{ color: card.iconBg }}
+                  className="text-xl font-bold"
+                  style={{ color: card.accent }}
                 >
                   {card.heading}
                 </h3>
-                <p className="text-sage-mute mt-3 max-w-[200px] text-sm leading-relaxed">
+                <p className="text-sage-mute mt-3 max-w-sm text-sm leading-relaxed">
                   {card.body}
                 </p>
               </div>
-            );
-          })}
+
+              <div className="flex flex-none items-end gap-3 self-center">
+                {card.covers.map((cover) => (
+                  <div
+                    key={cover.src}
+                    className="border-silver-border/70 relative aspect-3/4 w-20 overflow-hidden rounded-lg border bg-white shadow-sm sm:w-24"
+                  >
+                    <Image
+                      src={cover.src}
+                      alt={cover.alt}
+                      fill
+                      sizes="96px"
+                      quality={90}
+                      className="object-cover object-right"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
 
         <div className="mt-10 flex justify-center lg:justify-start">

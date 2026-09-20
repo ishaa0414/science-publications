@@ -26,9 +26,6 @@ export default function BookCard({
           {title} {/* BOOK TITLE */}
         </h3>
         <p className="text-ink/60 text-sm">{gradeRange}</p>
-        <span className="bg-leaf/10 text-leaf mt-auto inline-block w-fit rounded-full px-3 py-1 font-mono text-xs font-medium">
-          Price on Request
-        </span>
       </div>
     </article>
   );

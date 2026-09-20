@@ -1,149 +1,147 @@
-import {
-  Sparkles,
-  BookOpen,
-  Users,
-  ShieldCheck,
-  Target,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-type Card = {
-  icon: LucideIcon;
-  badgeBg: string;
-  badgeBorder: string;
-  iconColor: string;
-  heading: string;
-  body: string;
-};
-
-const cards: Card[] = [
-  {
-    icon: ShieldCheck,
-    badgeBg: "bg-lavender-mist/20",
-    badgeBorder: "border-lavender-mist/40",
-    iconColor: "text-lavender-mist",
-    heading: "40+ Years of Trust",
-    body: "We've been a classroom fixture since 1983. Teachers and school directors across the region know the SP name — and that recognition is built on decades of consistent, reliable supply, not advertising.",
-  },
-  {
-    icon: BookOpen,
-    badgeBg: "bg-lavender-mist/20",
-    badgeBorder: "border-lavender-mist/40",
-    iconColor: "text-lavender-mist",
-    heading: "Nursery to Grade 12, One Supplier",
-    body: "No need to source from multiple vendors. Science Publications covers your full school range — every grade, under one roof, from a single point of contact you already know.",
-  },
-  {
-    icon: Target,
-    badgeBg: "bg-lavender-mist/20",
-    badgeBorder: "border-lavender-mist/40",
-    iconColor: "text-lavender-mist",
-    heading: "Built for This Market",
-    body: "We know Tier 2 and Tier 3 schools. Our content is designed to be clear, practical, and suited to the classrooms we actually serve — not borrowed from somewhere else and adapted.",
-  },
-  {
-    icon: Users,
-    badgeBg: "bg-lavender-mist/20",
-    badgeBorder: "border-lavender-mist/40",
-    iconColor: "text-lavender-mist",
-    heading: "A Network That Knows Us",
-    body: "40,000+ teachers and 5,000+ school directors across Rajasthan and Uttarakhand have worked with SP. That network is our strongest endorsement — earned over forty years, one school at a time.",
-  },
-];
+function CtaLink({ children, className }: { children: string; className?: string }) {
+  return (
+    <span
+      className={`mt-4 inline-flex items-center gap-1.5 text-sm font-semibold ${className ?? ""}`}
+    >
+      {children}
+      <ArrowRight className="h-3.5 w-3.5" />
+    </span>
+  );
+}
 
 export default function WhyUsSection() {
   return (
-    <section className="bg-maroon-plate py-16">
+    <section className="bg-maroon-plate relative overflow-hidden py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 grid grid-cols-1 items-end gap-10 lg:grid-cols-2">
-          <div>
-            <span className="border-white/30 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm text-white">
-              <Sparkles className="h-4 w-4 text-white" />
-              Why Science Publications
-            </span>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,280px)_1fr] lg:gap-8">
+          {/* left column */}
+          <div className="flex flex-col lg:justify-between">
+            <div>
+              <span className="text-white/50 text-xs font-semibold tracking-widest uppercase">
+                Why Science Publications
+              </span>
 
-            <h2 className="mt-6 text-4xl leading-none font-extrabold sm:text-5xl lg:text-6xl">
-              <span className="text-lavender-mist block">What Sets</span>
-              <span className="text-lavender-mist block">Us Apart</span>
-            </h2>
+              <h2 className="font-display mt-4 text-4xl leading-none font-extrabold sm:text-5xl">
+                <span className="text-white-plate block">What Sets</span>
+                <span className="text-lavender-mist block">Us Apart</span>
+              </h2>
+
+              <p className="text-white/70 mt-6 max-w-sm text-sm leading-relaxed sm:text-base">
+                For over four decades, we&apos;ve partnered with schools to
+                make quality education accessible, consistent and
+                future-ready.
+              </p>
+
+              <a
+                href="/about"
+                className="text-white-plate mt-8 inline-flex w-fit items-center gap-3 text-sm font-semibold"
+              >
+                <span className="border-white/30 flex h-10 w-10 items-center justify-center rounded-full border">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+                Our Story
+              </a>
+            </div>
           </div>
 
-          <div className="relative w-full pb-8">
-            <div className="flex h-48 gap-3">
-              <div
-                className="w-[36%] flex-none rounded-xl bg-cover bg-center"
-                style={{
-                  backgroundImage: "url(/images/what-sets-us.png)",
-                }}
-              />
-              <div
-                className="flex-1 rounded-xl bg-cover bg-center"
-                style={{
-                  backgroundImage: "url(/images/what-sets-us2.png)",
-                }}
-              />
+          {/* right column: bento grid */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {/* trust card with book-stack illustration */}
+            <div className="bg-cream relative col-span-1 flex flex-col overflow-hidden rounded-2xl p-6">
+              <h3 className="text-ink-black text-lg leading-snug font-bold">
+                40+ Years of Trust
+              </h3>
+              <p className="text-ink-black/70 mt-2 text-sm leading-relaxed">
+                A classroom fixture since 1983. Built on decades of
+                consistent, reliable supply.
+              </p>
             </div>
 
-            <div className="bg-lavender-mist absolute bottom-0 left-[22%] z-10 flex h-10 w-10 items-center justify-center rounded-xl shadow-lg sm:h-14 sm:w-14">
-              <BookOpen className="text-maroon-plate h-3 w-3 sm:h-4 sm:w-4" />
+            {/* supply card with open-book illustration */}
+            <div className="relative col-span-1 flex flex-col overflow-hidden rounded-2xl bg-[#e4e1fb] p-6">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute right-0 bottom-0 h-24 w-28 sm:h-28 sm:w-32"
+                style={{
+                  backgroundImage: "url(/images/whatsets1.png)",
+                  backgroundSize: "cover",
+                  backgroundPosition: "bottom right",
+                  maskImage:
+                    "linear-gradient(135deg, transparent 15%, black 55%)",
+                  WebkitMaskImage:
+                    "linear-gradient(135deg, transparent 15%, black 55%)",
+                }}
+              />
+              <div className="relative z-10 flex flex-1 flex-col">
+                <h3 className="text-midnight-ink text-lg leading-snug font-bold">
+                  Nursery to Grade 12, One Supplier
+                </h3>
+                <p className="text-midnight-ink/65 mt-2 max-w-xs text-sm leading-relaxed sm:max-w-52">
+                  Our complete range covers every grade, under one roof. No
+                  need to source from multiple vendors.
+                </p>
+                <CtaLink className="text-midnight-ink">Explore Catalog</CtaLink>
+              </div>
             </div>
 
-            <div className="bg-mustard-pop absolute right-2 bottom-2 z-10 flex h-8 w-8 items-center justify-center rounded-xl shadow-lg sm:h-11 sm:w-11">
-              <Users className="text-ink-black h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" />
+            {/* market card with building photo */}
+            <div className="relative col-span-1 flex flex-col overflow-hidden rounded-2xl bg-[#fadfe8] p-6">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-cover bg-bottom"
+                style={{ backgroundImage: "url(/images/whatsets4.png)" }}
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#fadfe8] via-[#fadfe8]/80 to-transparent"
+              />
+              <div className="relative flex flex-1 flex-col">
+                <h3 className="text-ink-black text-lg leading-snug font-bold">
+                  Built for This Market
+                </h3>
+                <p className="text-ink-black/70 mt-2 text-sm leading-relaxed">
+                  We understand Tier 2 and Tier 3 schools. Our content is
+                  clear, practical and classroom-ready.
+                </p>
+              </div>
+            </div>
+
+            {/* network card with classroom-desk photo */}
+            <div
+              className="relative col-span-1 flex min-h-[220px] flex-col overflow-hidden rounded-2xl bg-cover bg-center p-6 sm:col-span-2"
+              style={{ backgroundImage: "url(/images/whatsets2.png)" }}
+            >
+              <div className="from-ink-black/85 pointer-events-none absolute inset-0 bg-gradient-to-t via-black/30 to-transparent" />
+              <div className="relative flex flex-1 flex-col">
+                <h3 className="text-white max-w-xs text-lg leading-snug font-bold">
+                  A Network That Knows Us
+                </h3>
+                <p className="text-white/75 mt-2 max-w-sm text-sm leading-relaxed">
+                  40,000+ teachers and 5,000+ school directors across
+                  Rajasthan and Uttarakhand have worked with SP for over
+                  forty years.
+                </p>
+              </div>
+            </div>
+
+            {/* educators card with circle-pattern photo */}
+            <div
+              className="relative col-span-1 flex flex-col overflow-hidden rounded-2xl bg-cover bg-top p-6"
+              style={{ backgroundImage: "url(/images/whatsets3.png)" }}
+            >
+              <div className="relative flex flex-1 flex-col">
+                <h3 className="font-display text-ink-black text-lg leading-snug font-bold">
+                  Trusted by Educators
+                </h3>
+                <p className="text-ink-black/70 mt-2 text-sm leading-relaxed">
+                  Generations of teachers rely on SP for curriculum-aligned,
+                  high-quality content.
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-
-        {/* mobile: swipeable carousel */}
-        <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:hidden [&::-webkit-scrollbar]:hidden">
-          {cards.map((card) => {
-            const Icon = card.icon;
-            return (
-              <div
-                key={card.heading}
-                className="border-white/10 relative w-[82%] flex-none snap-center rounded-xl border bg-white/10 p-6 backdrop-blur-sm"
-              >
-                <span
-                  className={`flex h-12 w-12 flex-none items-center justify-center rounded-lg border ${card.badgeBg} ${card.badgeBorder}`}
-                >
-                  <Icon className={`h-6 w-6 ${card.iconColor}`} />
-                </span>
-                <h3 className="mt-4 text-lg leading-snug font-bold text-white">
-                  {card.heading}
-                </h3>
-
-                <p className="text-white/60 mt-4 text-sm leading-relaxed">
-                  {card.body}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* sm and up: static grid */}
-        <div className="mt-8 hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map((card) => {
-            const Icon = card.icon;
-            return (
-              <div
-                key={card.heading}
-                className="border-white/10 relative rounded-xl border bg-white/10 p-6 backdrop-blur-sm"
-              >
-                <span
-                  className={`flex h-12 w-12 flex-none items-center justify-center rounded-lg border ${card.badgeBg} ${card.badgeBorder}`}
-                >
-                  <Icon className={`h-6 w-6 ${card.iconColor}`} />
-                </span>
-                <h3 className="mt-4 text-lg leading-snug font-bold text-white">
-                  {card.heading}
-                </h3>
-
-                <p className="text-white/60 mt-4 text-sm leading-relaxed">
-                  {card.body}
-                </p>
-              </div>
-            );
-          })}
         </div>
       </div>
     </section>
