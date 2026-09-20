@@ -5,6 +5,7 @@ import AboutSection from "@/components/sections/AboutSection";
 import WhyUsSection from "@/components/sections/WhyUsSection";
 import CatalogSection from "@/components/sections/CatalogSection";
 import CTASection from "@/components/sections/CTASection";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Home",
@@ -19,11 +20,21 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <StatsSection />
-      <AboutSection />
-      <WhyUsSection />
-      <CatalogSection />
-      <CTASection />
+      <Reveal>
+        <StatsSection />
+      </Reveal>
+      <Reveal>
+        <AboutSection />
+      </Reveal>
+      <Reveal>
+        <WhyUsSection />
+      </Reveal>
+      <Reveal>
+        <CatalogSection />
+      </Reveal>
+      <Reveal>
+        <CTASection />
+      </Reveal>
     </>
   );
 }

@@ -3,6 +3,7 @@ import { Playfair_Display, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import SplashScreen from "@/components/layout/SplashScreen";
 
 const playfairDisplay = Playfair_Display({
   variable: "--font-playfair",
@@ -74,9 +75,11 @@ export default function RootLayout({
       className={`${playfairDisplay.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-cream text-ink flex min-h-screen flex-col font-sans antialiased">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <SplashScreen>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </SplashScreen>
       </body>
     </html>
   );

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { BookOpen, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 type GradeCard = {
   cardBg: string;
-  accent: string;
+  dark?: boolean;
   heading: string;
   body: string;
   count: string;
@@ -13,8 +13,7 @@ type GradeCard = {
 
 const gradeCards: GradeCard[] = [
   {
-    cardBg: "#F3E8F0",
-    accent: "#780016",
+    cardBg: "#ffddaa",
     heading: "Class 12 Practical Records",
     body: "Practical record books for Biology, Chemistry, and Physics — based on the latest NCERT syllabus, in Hindi and English medium.",
     count: "Physics · Chemistry · Biology",
@@ -24,8 +23,8 @@ const gradeCards: GradeCard[] = [
     ],
   },
   {
-    cardBg: "#E8EEF8",
-    accent: "#5B82C4",
+    cardBg: "#2665d6",
+    dark: true,
     heading: "Examination Idea Series",
     body: "Our flagship exam-prep series for Class X and XII, published for 40 years — every core subject, in Hindi and English medium.",
     count: "Class X · Class XII",
@@ -35,8 +34,7 @@ const gradeCards: GradeCard[] = [
     ],
   },
   {
-    cardBg: "#EAF3EA",
-    accent: "#254f1a",
+    cardBg: "#feacfe",
     heading: "MY TUTOR – Skill Book Series",
     body: "A class-wise skill book series for early childhood education — Hindi, English, Maths, and EVS across Nursery, LKG, and UKG.",
     count: "24 books · Nursery–UKG",
@@ -49,76 +47,73 @@ const gradeCards: GradeCard[] = [
 
 export default function CatalogSection() {
   return (
-    <section className="bg-linen-canvas relative overflow-hidden py-20">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-10 right-10 grid grid-cols-6 gap-2.5"
-      >
-        {Array.from({ length: 18 }).map((_, i) => (
-          <span key={i} className="bg-maroon-plate/20 h-1 w-1 rounded-full" />
-        ))}
-      </div>
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-16">
-          <span className="border-maroon-plate/30 bg-lavender-mist/40 text-maroon-plate inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium">
-            <BookOpen className="text-maroon-plate h-4 w-4" />
+    <section className="bg-linen-canvas py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12">
+          <span className="text-sage-mute text-xs font-semibold tracking-[0.2em] uppercase">
             Our Catalog
           </span>
 
-          <h2 className="mt-6 text-4xl leading-none font-extrabold sm:text-5xl lg:text-6xl">
-            <span className="text-midnight-ink block">200+ Titles,</span>
-            <span className="text-maroon-plate block">Ready to Order.</span>
+          <h2 className="text-ink-black mt-3 text-4xl leading-none font-extrabold sm:text-5xl lg:text-6xl">
+            Browse by category
           </h2>
 
-          <p className="text-sage-mute mt-6 max-w-sm text-base">
-            Browse by category. All titles are available on request — our
-            team typically responds the same day.
+          <p className="text-sage-mute mt-4 max-w-lg text-base sm:text-lg">
+            All titles are available on request — our team typically responds
+            the same day.
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {gradeCards.map((card) => (
-              <div
-                key={card.heading}
-                className="group relative flex flex-col rounded-2xl border p-8 transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg"
-                style={{ backgroundColor: card.cardBg, borderColor: `${card.accent}40` }}
+            <div
+              key={card.heading}
+              className="group relative flex min-h-[420px] flex-col overflow-hidden rounded-3xl p-8 transition-transform duration-200 hover:-translate-y-1"
+              style={{ backgroundColor: card.cardBg }}
+            >
+              <h3
+                className={`text-2xl leading-tight font-extrabold sm:text-3xl ${card.dark ? "text-white" : "text-ink-black"}`}
               >
-                <h3
-                  className="text-xl font-bold"
-                  style={{ color: card.accent }}
-                >
-                  {card.heading}
-                </h3>
-                <p className="text-sage-mute mt-3 text-sm leading-relaxed">
-                  {card.body}
-                </p>
+                {card.heading}
+              </h3>
+              <p
+                className={`mt-4 text-sm leading-relaxed sm:text-base ${card.dark ? "text-white/80" : "text-ink-black/70"}`}
+              >
+                {card.body}
+              </p>
 
-                <p
-                  className="mt-4 text-xs font-semibold tracking-wide uppercase opacity-70"
-                  style={{ color: card.accent }}
-                >
-                  {card.count}
-                </p>
+              <p
+                className={`mt-4 text-xs font-semibold tracking-wide uppercase ${card.dark ? "text-white/70" : "text-ink-black/60"}`}
+              >
+                {card.count}
+              </p>
 
-                <div className="mt-8 flex flex-none items-end gap-3">
-                  {card.covers.map((cover) => (
-                    <div
-                      key={cover.src}
-                      className="border-silver-border/70 relative aspect-3/4 w-20 overflow-hidden rounded-lg border bg-white shadow-sm transition-transform duration-200 group-hover:-translate-y-0.5 sm:w-24"
-                    >
-                      <Image
-                        src={cover.src}
-                        alt={cover.alt}
-                        fill
-                        sizes="96px"
-                        quality={90}
-                        className="object-cover object-right"
-                      />
-                    </div>
-                  ))}
-                </div>
+              <div className="relative mt-auto flex flex-none items-end justify-center gap-3 pt-8">
+                <div
+                  aria-hidden
+                  className="bg-white-plate/30 pointer-events-none absolute -right-6 -bottom-10 h-40 w-40 rounded-full blur-sm"
+                />
+                {card.covers.map((cover, i) => (
+                  <div
+                    key={cover.src}
+                    className={`relative aspect-3/4 w-28 overflow-hidden rounded-lg bg-white shadow-xl transition-transform duration-200 sm:w-32 ${
+                      i === 0
+                        ? "-rotate-6 group-hover:-translate-x-1 group-hover:-rotate-12"
+                        : "-ml-10 rotate-6 group-hover:translate-x-1 group-hover:rotate-12 sm:-ml-12"
+                    }`}
+                  >
+                    <Image
+                      src={cover.src}
+                      alt={cover.alt}
+                      fill
+                      sizes="(min-width: 640px) 256px, 224px"
+                      quality={100}
+                      className="object-cover object-right"
+                    />
+                  </div>
+                ))}
               </div>
+            </div>
           ))}
         </div>
 

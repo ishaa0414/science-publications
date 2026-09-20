@@ -454,57 +454,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6">
-          <div className="bg-lavender-mist/20 relative flex flex-col gap-6 overflow-hidden rounded-xl px-6 py-8 sm:flex-row sm:items-center sm:px-8 sm:py-6">
-            <Award
-              className="text-lavender-mist/60 pointer-events-none absolute -right-4 -bottom-6 sm:static sm:order-2 sm:ml-auto sm:flex-none"
-              style={{ width: 84, height: 84 }}
-              strokeWidth={1}
-            />
-            <div className="relative sm:order-1 sm:max-w-xl">
-              <span className="border-silver-border bg-white-plate text-maroon-plate inline-flex w-fit items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium">
-                <Award className="h-4 w-4" />
-                Recognition
-              </span>
-              <h3 className="font-display text-maroon-plate mt-4 text-2xl font-extrabold">
-                Acknowledged by the Field.
-              </h3>
-              <p className="text-sage-mute mt-2 text-sm leading-relaxed">
-                (Client to provide award names and years — reserve badge block
-                here)
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-cobalt-band/10 relative flex flex-col gap-6 overflow-hidden rounded-xl px-6 py-8 sm:flex-row sm:items-center sm:px-8 sm:py-6">
-            <Users
-              className="text-cobalt-band/30 pointer-events-none absolute -right-4 -bottom-6 sm:static sm:order-2 sm:ml-auto sm:flex-none"
-              style={{ width: 84, height: 84 }}
-              strokeWidth={1}
-            />
-            <div className="relative sm:order-1 sm:max-w-xl">
-              <span className="border-silver-border bg-white-plate text-cobalt-band inline-flex w-fit items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium">
-                <Users className="h-4 w-4" />
-                Our Team
-              </span>
-              <h3 className="font-display text-cobalt-band mt-4 text-2xl font-extrabold">
-                A Small Team. A Large Footprint.
-              </h3>
-              <p className="text-sage-mute mt-2 text-sm leading-relaxed">
-                We&apos;re a close-knit operation — a focused team that
-                handles everything from publishing to direct school
-                relationships. When you reach out to Science Publications,
-                you&apos;re speaking to people who know the catalog inside
-                out and have spent years building relationships with the
-                schools we serve. That&apos;s the advantage of working with a
-                team this size.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
     </div>
   );
 }
