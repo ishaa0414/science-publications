@@ -41,8 +41,15 @@ type FormErrors = Partial<Record<keyof FormState, string>>;
 const fieldClasses =
   "border-silver-border text-ink-black placeholder:text-sage-mute/70 focus:border-maroon-plate focus:ring-maroon-plate/20 mt-2 w-full rounded-lg border bg-white py-3 pr-11 pl-4 text-sm focus:ring-2 focus:outline-none";
 
-export default function EnquiryForm() {
-  const [form, setForm] = useState<FormState>(initialState);
+export default function EnquiryForm({
+  initialMessage = "",
+}: {
+  initialMessage?: string;
+}) {
+  const [form, setForm] = useState<FormState>({
+    ...initialState,
+    message: initialMessage,
+  });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -237,7 +244,7 @@ export default function EnquiryForm() {
         className="bg-maroon-plate text-white-plate inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold transition-opacity hover:opacity-90"
       >
         <Send className="h-4 w-4" />
-        Send Enquiry
+        Send enquiry
       </button>
     </form>
   );

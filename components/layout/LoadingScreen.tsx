@@ -18,7 +18,7 @@ export default function LoadingScreen() {
 
       <div className="flex items-center gap-2">
         <span className="bg-maroon-plate h-1.5 w-1.5 animate-bounce rounded-full [animation-delay:-0.3s]" />
-        <span className="bg-lime-spark h-1.5 w-1.5 animate-bounce rounded-full [animation-delay:-0.15s]" />
+        <span className="bg-saffron h-1.5 w-1.5 animate-bounce rounded-full [animation-delay:-0.15s]" />
         <span className="bg-cobalt-band h-1.5 w-1.5 animate-bounce rounded-full" />
       </div>
     </div>

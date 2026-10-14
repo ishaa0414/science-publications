@@ -1,85 +1,77 @@
 import Link from "next/link";
 import Image from "next/image";
-import { FlaskConical, Atom, Microscope, BookOpen } from "lucide-react";
+import Swoosh from "@/components/ui/Swoosh";
+import Container from "@/components/ui/Container";
 
 export default function Hero() {
   return (
-    <section className="bg-linen-canvas relative flex h-screen flex-col overflow-hidden md:flex-row md:items-stretch">
-      <div className="bg-lime-spark/25 pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full blur-2xl md:hidden" />
-      <div className="bg-lavender-mist/40 pointer-events-none absolute bottom-0 -left-16 h-48 w-48 rounded-full blur-2xl md:hidden" />
-      <div className="pointer-events-none absolute top-24 right-6 grid grid-cols-3 gap-2 md:hidden">
-        {Array.from({ length: 9 }).map((_, i) => (
-          <span key={i} className="bg-maroon-plate/20 h-1 w-1 rounded-full" />
-        ))}
-      </div>
-
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 md:hidden"
-      >
-        <FlaskConical
-          className="text-maroon-plate/30 absolute top-[3%] right-[8%] h-8 w-8"
-          strokeWidth={1.5}
-        />
-        <Atom
-          className="text-lavender-mist/60 absolute top-[3%] right-[22%] h-6 w-6"
-          strokeWidth={1.5}
-        />
-        <Microscope
-          className="text-maroon-plate/30 absolute top-[10%] right-[3%] h-7 w-7"
-          strokeWidth={1.5}
-        />
-        <BookOpen
-          className="text-lavender-mist/60 absolute top-[13%] right-[15%] h-5 w-5"
-          strokeWidth={1.5}
-        />
-      </div>
-
-      <Image
-        src="/images/desktop-hero-background.png"
-        alt=""
-        fill
-        priority
-        className="hidden object-cover md:block"
-      />
-
-      <div className="relative flex min-h-0 flex-3 w-full flex-col justify-center px-6 py-8 sm:px-8 md:w-[42%] md:flex-none md:justify-center md:px-10 md:py-0 lg:px-16">
-        <h1 className="font-display text-ink-black relative text-4xl leading-tight font-bold sm:text-5xl md:text-3xl lg:text-5xl">
-          Four Decades of{" "}
-          <span
-            className="text-lavender-mist relative inline-block align-top text-2xl sm:text-3xl md:text-xl lg:text-3xl"
-            aria-hidden
-          >
-            ✦
+    <section className="bg-linen-canvas">
+      <Container className="grid grid-cols-1 items-center gap-0 pt-8 pb-12 md:py-14 lg:min-h-[calc(100svh-70px)] lg:grid-cols-2 lg:gap-12 lg:py-12">
+        <div className="animate-hero-in max-w-xl md:max-w-none">
+          <span className="bg-saffron-tint text-saffron-ink mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium md:mb-0">
+            Since 1983
           </span>
-          <br />
-          <span className="text-maroon-plate relative inline-block">
-            Teaching What Matters.
-            <span className="bg-lime-spark absolute -bottom-1 left-0 h-2 w-full lg:h-3" />
-          </span>
-        </h1>
 
-        <p className="text-sage-mute mt-4 max-w-md text-base sm:mt-6 sm:text-lg md:text-sm lg:text-lg">
-          Since 1983, Science Publications has crafted school textbooks that
-          balance rigor with clarity, trusted by classrooms across India from
-          Nursery through Grade 12.
-        </p>
+          <h1 className="font-display text-ink-black mt-0 text-[clamp(2.25rem,8vw,4.5rem)] leading-[1.05] font-bold md:mt-6 lg:text-[clamp(2rem,3.7vw,3.5rem)]">
+            <span className="block">Every class.</span>
+            <span className="block">Every subject.</span>
 
-        <div className="mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-4">
-          <Link
-            href="/catalog"
-            className="bg-lime-spark text-ink-black inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-opacity hover:opacity-90 sm:px-6 sm:py-3"
-          >
-            Browse the Catalog <span aria-hidden>→</span>
-          </Link>
-          <Link
-            href="/contact"
-            className="border-ink-black text-ink-black inline-flex items-center gap-2 rounded-full border bg-transparent px-5 py-2.5 text-sm font-bold transition-colors hover:bg-ink-black hover:text-white-plate sm:px-6 sm:py-3"
-          >
-            Get in Touch <span aria-hidden>→</span>
-          </Link>
+            {/* Below 420px the third line wraps as "One trusted" / "publisher."
+                and the swoosh sits under "publisher." only. From 420px it stays
+                on one line with the swoosh under "trusted publisher.". */}
+            <span className="text-maroon-plate block text-balance min-[420px]:hidden">
+              <span className="whitespace-nowrap">One trusted</span>{" "}
+              <span className="relative inline-block whitespace-nowrap">
+                publisher.
+                <Swoosh />
+              </span>
+            </span>
+            <span className="text-maroon-plate hidden whitespace-nowrap min-[420px]:block">
+              One{" "}
+              <span className="relative inline-block">
+                trusted publisher.
+                <Swoosh />
+              </span>
+            </span>
+          </h1>
+
+          <p className="text-sage-mute mt-5 max-w-lg text-base leading-relaxed md:hidden">
+            School textbooks from Nursery to Class 12, made for real
+            classrooms.
+          </p>
+          <p className="text-sage-mute mt-8 hidden max-w-lg text-lg leading-relaxed md:block">
+            Science Publications crafts school textbooks that inspire learning
+            and grow with children from Nursery to Class 12.
+          </p>
+
+          <div className="mt-7 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-4 md:mt-8 md:flex md:flex-wrap">
+            <Link
+              href="/catalog"
+              className="bg-saffron text-ink-black hover:bg-saffron-hover inline-flex h-12 items-center justify-center gap-2 rounded-full px-4 text-sm font-bold transition-colors md:h-auto md:justify-start md:px-6 md:py-3"
+            >
+              Browse the catalog <span aria-hidden>→</span>
+            </Link>
+            <Link
+              href="/about"
+              className="border-ink-black text-ink-black hover:bg-ink-black hover:text-white-plate inline-flex h-12 items-center justify-center gap-2 rounded-full border bg-transparent px-4 text-sm font-bold transition-colors md:h-auto md:justify-start md:px-6 md:py-3"
+            >
+              Our story <span aria-hidden>→</span>
+            </Link>
+          </div>
         </div>
-      </div>
+
+        <div className="animate-hero-in mx-auto mt-10 w-full max-w-[320px] md:max-w-120 lg:mt-0 lg:max-w-[min(100%,calc(100svh-70px-2rem))] lg:scale-110 [animation-delay:120ms]">
+          <Image
+            src="/images/hero-illustration.webp"
+            alt="Two children reading on a stack of school textbooks"
+            width={1254}
+            height={1254}
+            priority
+            sizes="(min-width: 1024px) 55vw, (min-width: 768px) 480px, 320px"
+            className="h-auto w-full"
+          />
+        </div>
+      </Container>
     </section>
   );
 }

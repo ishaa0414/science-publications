@@ -1,64 +1,65 @@
 import Image from "next/image";
-import type { LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 type BookCoverCardProps = {
   title: string;
+  englishTitle?: string;
+  altTitle: string;
   meta: string;
-  subject: string;
-  colorClass?: string;
-  icon?: LucideIcon;
-  image?: string;
+  image: string;
+  tint: string;
+  enquiryHref: string;
 };
 
 export default function BookCoverCard({
   title,
+  englishTitle,
+  altTitle,
   meta,
-  subject,
-  colorClass,
-  icon: Icon,
   image,
+  tint,
+  enquiryHref,
 }: BookCoverCardProps) {
   return (
-    <article className="border-silver-border/70 flex flex-col overflow-hidden rounded-lg border bg-white">
-      {image ? (
-        <div className="relative aspect-[3/4] overflow-hidden">
+    <article className="flex flex-col overflow-hidden rounded-sm border border-black/10 bg-white transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-black/20">
+      <div
+        className="flex aspect-[4/5] items-center justify-center p-4 sm:p-6"
+        style={{ backgroundColor: tint }}
+      >
+        {/* The source images are full-wrap cover spreads (back, spine, front),
+            so this frame shows the front cover, which sits on the right. */}
+        <div className="relative aspect-[3/4] h-full max-w-full overflow-hidden rounded-sm bg-white shadow-md shadow-black/15">
           <Image
             src={image}
-            alt={`${title} cover`}
+            alt={`${altTitle} cover`}
             fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 18vw, (min-width: 640px) 28vw, 42vw"
             className="object-cover object-right"
           />
         </div>
-      ) : (
-        <div
-          className={`relative flex aspect-[3/4] flex-col justify-between overflow-hidden p-4 ${colorClass ?? ""}`}
-        >
-          {Icon && (
-            <Icon
-              className="text-white/20 pointer-events-none absolute -right-4 -bottom-4 h-28 w-28"
-              strokeWidth={1}
-            />
-          )}
-          <span className="bg-white-plate text-ink-black relative flex h-6 w-6 flex-none items-center justify-center rounded text-[10px] font-bold">
-            SP
-          </span>
-          <div className="relative">
-            <p className="font-display text-white-plate text-lg leading-tight font-extrabold uppercase">
-              {title}
-            </p>
-            <p className="text-white-plate/70 mt-1 text-xs tracking-wide uppercase">
-              {meta}
-            </p>
-          </div>
-        </div>
-      )}
+      </div>
 
-      <div className="flex flex-1 flex-col gap-1.5 p-4">
-        <h3 className="text-cobalt-deep text-base leading-snug font-bold">
+      <div className="flex flex-1 flex-col p-3 sm:p-5">
+        <h3 className="text-ink-black line-clamp-2 text-sm leading-snug font-semibold sm:text-base">
           {title}
         </h3>
-        <p className="text-sage-mute text-sm">{subject}</p>
+        {englishTitle && (
+          <p className="text-sage-mute mt-0.5 line-clamp-1 text-sm">
+            {englishTitle}
+          </p>
+        )}
+        <p className="text-sage-mute mt-1.5 text-xs leading-snug sm:mt-2 sm:text-sm">{meta}</p>
+        <div className="mt-auto pt-3 sm:pt-4">
+          <Link
+            href={enquiryHref}
+          aria-label={`Enquire about this book: ${altTitle}`}
+            className="text-saffron-ink inline-flex w-fit items-center gap-1.5 text-xs font-semibold hover:underline sm:text-sm"
+          >
+            Enquire<span className="hidden sm:inline"> about this book</span>{" "}
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          </Link>
+        </div>
       </div>
     </article>
   );

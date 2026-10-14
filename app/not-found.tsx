@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Button from "@/components/ui/Button";
 import SectionLabel from "@/components/ui/SectionLabel";
+import Container from "@/components/ui/Container";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -9,7 +10,9 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="mx-auto flex max-w-2xl flex-col items-center px-4 py-24 text-center sm:px-6 lg:px-8">
+    <section className="py-24">
+<Container>
+<div className="mx-auto flex max-w-2xl flex-col items-center text-center">
       <SectionLabel>404</SectionLabel>
       <h1 className="font-display text-ink text-4xl font-bold sm:text-5xl">
         Page not found
@@ -20,9 +23,11 @@ export default function NotFound() {
       </p>
       <div className="mt-8">
         <Button href="/" variant="primary">
-          Back to Home
+          Back to home
         </Button>
       </div>
-    </section>
+    </div>
+</Container>
+</section>
   );
 }

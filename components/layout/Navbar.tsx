@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
+import Container from "@/components/ui/Container";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -16,10 +17,10 @@ export default function Navbar() {
 
   return (
     <header className="bg-linen-canvas sticky top-0 z-50 border-b border-silver-border">
-      <nav className="flex w-full items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <Container as="nav" className="flex items-center justify-between py-4">
         <Link
           href="/"
-          className="flex items-center gap-2"
+          className="flex min-w-0 items-center gap-2"
           onClick={() => setIsOpen(false)}
         >
           <Image
@@ -27,7 +28,7 @@ export default function Navbar() {
             alt="Science Publications logo"
             width={52}
             height={57}
-            className="h-9 w-auto"
+            className="h-9 w-auto flex-none"
             priority
           />
           <Image
@@ -35,7 +36,7 @@ export default function Navbar() {
             alt="Science Publications"
             width={354}
             height={30}
-            className="h-5 w-auto sm:h-6"
+            className="h-5 w-auto min-w-0 shrink object-contain object-left sm:h-6"
             priority
           />
         </Link>
@@ -55,15 +56,15 @@ export default function Navbar() {
           </ul>
           <Link
             href="/contact"
-            className="bg-lime-spark text-ink-black inline-flex items-center gap-1 rounded-full px-5 py-2.5 text-sm font-bold transition-opacity hover:opacity-90"
+            className="bg-saffron text-ink-black inline-flex items-center gap-1 rounded-full px-5 py-2.5 text-sm font-bold transition-colors hover:bg-saffron-hover"
           >
-            Enquire Now <span aria-hidden>→</span>
+            Enquire now <span aria-hidden>→</span>
           </Link>
         </div>
 
         <button
           type="button"
-          className="text-ink-black flex items-center justify-center p-2 md:hidden"
+          className="text-ink-black -mr-2 ml-3 flex flex-none items-center justify-center p-2 md:hidden"
           aria-label="Toggle menu"
           aria-expanded={isOpen}
           onClick={() => setIsOpen((prev) => !prev)}
@@ -91,16 +92,16 @@ export default function Navbar() {
             )}
           </svg>
         </button>
-      </nav>
+      </Container>
 
       {isOpen && (
         <div className="bg-linen-canvas border-t border-silver-border md:hidden">
-          <ul className="text-midnight-ink flex flex-col gap-1 px-4 py-4 font-sans text-sm font-medium">
+          <Container as="ul" className="text-midnight-ink flex flex-col gap-1 py-4 font-sans text-sm font-medium">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="hover:bg-ink-black/5 block px-2 py-2 transition-colors"
+                  className="hover:bg-ink-black/5 -mx-2 block px-2 py-3 transition-colors"
                   onClick={() => setIsOpen(false)}
                 >
                   {link.label}
@@ -110,13 +111,13 @@ export default function Navbar() {
             <li className="pt-2">
               <Link
                 href="/contact"
-                className="bg-lime-spark text-ink-black flex w-full items-center justify-center gap-1 rounded-full px-5 py-2.5 text-sm font-bold"
+                className="bg-saffron text-ink-black flex w-full items-center justify-center gap-1 rounded-full px-5 py-2.5 text-sm font-bold transition-colors hover:bg-saffron-hover"
                 onClick={() => setIsOpen(false)}
               >
-                Enquire Now <span aria-hidden>→</span>
+                Enquire now <span aria-hidden>→</span>
               </Link>
             </li>
-          </ul>
+          </Container>
         </div>
       )}
     </header>

@@ -1,6 +1,34 @@
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 
+/* Site-wide content width and gutters. Used only by components/ui/Container. */
+:root {
+  --container-max: 80rem;
+  --gutter: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   @apply bg-cream text-ink font-sans antialiased;
 }
@@ -18,8 +46,24 @@ body {
   animation: marquee 16s linear infinite;
 }
 
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-in {
+  animation: hero-in 0.7s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .animate-hero-in {
     animation: none;
   }
 }

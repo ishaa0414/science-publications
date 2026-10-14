@@ -15,7 +15,10 @@ const config: Config = {
         sky: "#5BA4CF",
         cream: "#FAF7F2",
 
-        "lime-spark": "#d2e823",
+        saffron: "#FFB627",
+        "saffron-hover": "#F0A20F",
+        "saffron-tint": "#FFF1D6",
+        "saffron-ink": "#9A5B00",
         "cobalt-band": "#2665d6",
         "maroon-plate": "#780016",
         "cobalt-deep": "#061492",

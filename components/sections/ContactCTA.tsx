@@ -13,7 +13,7 @@ export default function ContactCTA() {
         </p>
         <div className="mt-8 flex justify-center">
           <Button href="/contact" variant="primary">
-            Enquire Now
+            Enquire now
           </Button>
         </div>
       </div>

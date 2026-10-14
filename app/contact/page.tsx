@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
 import {
   Mail,
   Phone,
   MapPin,
   Clock,
-  FlaskConical,
-  Atom,
-  ThumbsUp,
-  PackageCheck,
-  BookOpen,
+  MessageCircle,
 } from "lucide-react";
 import EnquiryForm from "@/components/sections/EnquiryForm";
+import Swoosh from "@/components/ui/Swoosh";
+import { CONTACT, CONTACT_LINKS } from "@/lib/contact";
+import Container from "@/components/ui/Container";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -21,16 +22,40 @@ export const metadata: Metadata = {
   },
 };
 
+const heroContacts = [
+  {
+    icon: Phone,
+    label: "Call",
+    value: CONTACT.phoneDisplay,
+    href: CONTACT_LINKS.phone,
+    external: false,
+  },
+  {
+    icon: MessageCircle,
+    label: "WhatsApp us",
+    value: CONTACT.phoneDisplay,
+    href: CONTACT_LINKS.whatsapp,
+    external: true,
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    value: CONTACT.email,
+    href: CONTACT_LINKS.email,
+    external: false,
+  },
+];
+
 const contactDetails = [
   {
     icon: Mail,
     label: "Email",
-    lines: ["info@sciencepublications.in"],
+    lines: [CONTACT.email],
   },
   {
     icon: Phone,
     label: "Phone / WhatsApp",
-    lines: ["+91 98765 43210"],
+    lines: [CONTACT.phoneDisplay],
   },
   {
     icon: MapPin,
@@ -49,102 +74,112 @@ const contactDetails = [
   },
 ];
 
-const trustPoints = [
-  {
-    icon: Clock,
-    badgeClass: "bg-lavender-mist text-maroon-plate",
-    cardClass: "bg-lavender-mist/15 border-lavender-mist/40",
-    heading: "Same-day response,",
-    body: "most of the time.",
-  },
-  {
-    icon: ThumbsUp,
-    badgeClass: "bg-marigold text-ink-black",
-    cardClass: "bg-marigold/15 border-marigold/40",
-    heading: "No hard sell —",
-    body: "just helpful answers.",
-  },
-  {
-    icon: PackageCheck,
-    badgeClass: "bg-cobalt-band text-white-plate",
-    cardClass: "bg-cobalt-band/10 border-cobalt-band/40",
-    heading: "One call is usually",
-    body: "all it takes to sort an order.",
-  },
-];
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ book?: string | string[] }>;
+}) {
+  const { book } = await searchParams;
+  const bookTitle = (Array.isArray(book) ? book[0] : book)?.slice(0, 200);
+  const initialMessage = bookTitle
+    ? `I'd like to know more about: ${bookTitle}`
+    : "";
 
-export default function ContactPage() {
   return (
     <div className="bg-cream">
-      <section className="relative overflow-hidden">
-        <div className="bg-lime-spark/25 pointer-events-none absolute top-1/2 -left-24 h-72 w-72 -translate-y-1/2 rounded-full blur-3xl" />
-        <div className="pointer-events-none absolute top-8 right-4 grid grid-cols-6 gap-2.5">
-          {Array.from({ length: 12 }).map((_, i) => (
-            <span key={i} className="bg-marigold/60 h-1.5 w-1.5 rounded-full" />
-          ))}
-        </div>
-
-        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:px-8 lg:py-20">
+      <section className="bg-linen-canvas">
+        <Container className="grid grid-cols-1 items-center gap-10 py-14 lg:grid-cols-[1.25fr_1fr] lg:gap-12 lg:py-20">
           <div>
-            <span className="border-silver-border bg-lavender-mist/25 text-maroon-plate inline-flex w-fit items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium">
-              <Mail className="h-4 w-4" />
-              Get in Touch
+            <span className="bg-saffron-tint text-saffron-ink inline-flex items-center rounded-full px-4 py-1.5 text-sm font-medium">
+              Contact us
             </span>
 
-            <h1 className="font-display text-ink-black mt-6 text-5xl leading-[1.05] font-extrabold sm:text-6xl">
-              We&apos;re Here.
-              <br />
-              <span className="text-maroon-plate">Let&apos;s Talk.</span>
+            <h1 className="font-display text-ink-black mt-5 text-4xl leading-[1.1] font-bold sm:text-5xl">
+              <span className="block">Talk to us about</span>
+              <span className="text-maroon-plate block">
+                your{" "}
+                <span className="relative inline-block whitespace-nowrap">
+                  school&apos;s books.
+                  <Swoosh />
+                </span>
+              </span>
             </h1>
 
-            <p className="text-sage-mute mt-6 max-w-md text-base leading-relaxed sm:text-lg">
-              Whether you&apos;re placing a first order or a repeat one —
-              reach out. We typically respond the same day, most of the time
-              within a few hours.
+            <p className="text-sage-mute mt-7 max-w-xl text-base leading-relaxed sm:text-lg">
+              Placing a first order, a repeat order or asking about custom
+              titles? Call, WhatsApp or write to us. We usually reply the same
+              day.
             </p>
+
+            <ul className="divide-silver-border mt-8 flex flex-col gap-5 sm:flex-row sm:gap-0 sm:divide-x">
+              {heroContacts.map(({ icon: Icon, label, value, href, external }) => (
+                <li key={label} className="sm:px-6 sm:first:pl-0 sm:last:pr-0">
+                  <a
+                    href={href}
+                    {...(external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="group block"
+                  >
+                    <span className="text-saffron-ink flex items-center gap-2 text-sm">
+                      <Icon size={18} aria-hidden />
+                      {label}
+                    </span>
+                    <span className="text-ink-black group-hover:text-maroon-plate mt-1 block text-sm font-semibold transition-colors">
+                      {value}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
+              <a
+                href="#enquiry"
+                className="bg-saffron text-ink-black hover:bg-saffron-hover inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-colors"
+              >
+                Send an enquiry <span aria-hidden>→</span>
+              </a>
+              <Link
+                href="/catalog"
+                className="border-ink-black text-ink-black hover:bg-ink-black hover:text-white-plate inline-flex items-center gap-2 rounded-full border bg-transparent px-6 py-3 text-sm font-bold transition-colors"
+              >
+                Browse the catalog <span aria-hidden>→</span>
+              </Link>
+            </div>
           </div>
 
-          <div className="relative mx-auto hidden h-64 w-full max-w-sm md:block">
-            <span className="text-marigold absolute top-2 left-4 text-2xl" aria-hidden>
-              ✦
-            </span>
-            <span className="text-cobalt-band absolute top-10 right-10 text-lg" aria-hidden>
-              ✦
-            </span>
-            <span className="text-maroon-plate/50 absolute bottom-6 left-16 text-lg" aria-hidden>
-              ✦
-            </span>
-
-            <div className="bg-white-plate border-silver-border absolute top-4 left-6 flex h-24 w-24 -rotate-6 items-center justify-center rounded-2xl border shadow-md">
-              <FlaskConical className="text-maroon-plate h-11 w-11" strokeWidth={1.5} />
-            </div>
-            <div className="bg-lavender-mist/40 absolute top-16 right-8 flex h-28 w-28 rotate-6 items-center justify-center rounded-full shadow-md">
-              <Atom className="text-maroon-plate h-12 w-12" strokeWidth={1.5} />
-            </div>
-            <div className="bg-white-plate border-silver-border absolute bottom-2 left-24 flex h-20 w-20 rotate-3 items-center justify-center rounded-xl border shadow-md">
-              <BookOpen className="text-maroon-plate h-9 w-9" strokeWidth={1.5} />
-            </div>
+          <div className="mx-auto w-full max-w-sm lg:max-w-md">
+            <Image
+              src="/images/contact-hero.webp"
+              alt="Red telephone resting on a stack of textbooks next to an envelope"
+              width={1374}
+              height={1145}
+              priority
+              sizes="(min-width: 1024px) 448px, 384px"
+              className="h-auto w-full"
+            />
           </div>
-        </div>
+        </Container>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-5">
-          <div className="bg-cobalt-band text-white-plate rounded-xl p-8 md:col-span-2">
+      <Container className="py-10 md:py-16">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-5 md:gap-8">
+          <div className="bg-cobalt-band text-white-plate rounded-xl p-5 md:col-span-2 md:p-8">
             <h2 className="font-display text-2xl font-bold">
-              Contact Details
-              <span className="bg-lime-spark mt-2 block h-1 w-10" />
+              Contact details
+              <span className="bg-saffron mt-2 block h-1 w-10" />
             </h2>
 
-            <ul className="divide-white/15 mt-8 flex flex-col divide-y">
+            <ul className="divide-white/15 mt-6 flex flex-col divide-y md:mt-8">
               {contactDetails.map(({ icon: Icon, label, lines }) => (
-                <li key={label} className="flex items-start gap-4 py-5 first:pt-0">
-                  <span className="bg-lime-spark flex h-11 w-11 flex-none items-center justify-center rounded-full">
-                    <Icon className="text-ink-black h-5 w-5" />
+                <li key={label} className="flex items-start gap-3 py-4 first:pt-0 md:gap-4 md:py-5">
+                  <span className="bg-saffron flex h-9 w-9 flex-none items-center justify-center rounded-full md:h-11 md:w-11">
+                    <Icon className="text-ink-black h-4 w-4 md:h-5 md:w-5" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold">{label}</p>
-                    <div className="text-white/75 mt-1 text-sm leading-relaxed">
+                    <div className="text-white/75 mt-1 text-sm leading-relaxed [overflow-wrap:anywhere]">
                       {lines.map((line) => (
                         <p key={line}>{line}</p>
                       ))}
@@ -155,34 +190,19 @@ export default function ContactPage() {
             </ul>
           </div>
 
-          <div className="border-silver-border rounded-xl border bg-white p-8 md:col-span-3">
+          <div
+            id="enquiry"
+            className="border-silver-border scroll-mt-24 rounded-xl border bg-white p-5 md:col-span-3 md:p-8"
+          >
             <h2 className="font-display text-maroon-plate text-2xl font-bold">
-              Send Us an Enquiry
+              Send us an enquiry
             </h2>
             <div className="mt-6">
-              <EnquiryForm />
+              <EnquiryForm initialMessage={initialMessage} />
             </div>
           </div>
         </div>
-
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {trustPoints.map(({ icon: Icon, badgeClass, cardClass, heading, body }) => (
-            <div
-              key={heading}
-              className={`flex flex-col items-center gap-3 rounded-xl border px-6 py-8 text-center ${cardClass}`}
-            >
-              <span
-                className={`flex h-12 w-12 items-center justify-center rounded-full ${badgeClass}`}
-              >
-                <Icon className="h-6 w-6" />
-              </span>
-              <p className="text-ink-black text-base">
-                <span className="font-bold">{heading}</span> {body}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
+      </Container>
 
     </div>
   );
