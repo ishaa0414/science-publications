@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter, JetBrains_Mono } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -13,12 +13,6 @@ const playfairDisplay = Playfair_Display({
 
 const inter = Inter({
   variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
   subsets: ["latin"],
   display: "swap",
 });
@@ -72,8 +66,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfairDisplay.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${playfairDisplay.variable} ${inter.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Hide the splash screen before first paint when this tab has already seen it. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(sessionStorage.getItem("sp-splash-seen")==="1")document.documentElement.setAttribute("data-splash-seen","")}catch(e){}',
+          }}
+        />
+      </head>
       <body className="bg-cream text-ink flex min-h-screen flex-col font-sans antialiased">
         <SplashScreen>
           <Navbar />

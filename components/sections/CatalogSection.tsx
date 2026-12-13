@@ -18,8 +18,8 @@ const seriesCards: SeriesCard[] = [
     body: "NCERT-based practical record books in Hindi and English medium.",
     tags: ["Physics", "Chemistry", "Biology"],
     covers: [
-      { src: "/images/practical-chemistry-english.jpeg", alt: "Practical Chemistry, Class XII" },
-      { src: "/images/practical-biology-english.jpeg", alt: "Practical Biology, Class XII" },
+      { src: "/images/covers/practical-chemistry-english.webp", alt: "Practical Chemistry, Class XII" },
+      { src: "/images/covers/practical-biology-english.webp", alt: "Practical Biology, Class XII" },
     ],
   },
   {
@@ -28,8 +28,8 @@ const seriesCards: SeriesCard[] = [
     body: "Our flagship exam-prep series for Class 10 and 12, every core subject.",
     tags: ["Class 10", "Class 12"],
     covers: [
-      { src: "/images/examination-idea-mathematics-class-10-english.jpeg", alt: "Examination Idea: Mathematics, Class X" },
-      { src: "/images/examination-idea-biology-class-12-english.jpeg", alt: "Examination Idea: Biology, Class XII" },
+      { src: "/images/covers/examination-idea-mathematics-class-10-english.webp", alt: "Examination Idea: Mathematics, Class X" },
+      { src: "/images/covers/examination-idea-biology-class-12-english.webp", alt: "Examination Idea: Biology, Class XII" },
     ],
   },
   {
@@ -38,8 +38,8 @@ const seriesCards: SeriesCard[] = [
     body: "Skill books for Hindi, English, Maths and EVS in the early years.",
     tags: ["24 books", "Nursery–UKG"],
     covers: [
-      { src: "/images/my-tutor-hindi-1.jpg", alt: "MY TUTOR: Hindi Skill Book 1" },
-      { src: "/images/my-tutor-maths-1.jpg", alt: "MY TUTOR: Maths Skill Book 1" },
+      { src: "/images/covers/my-tutor-hindi-1.webp", alt: "MY TUTOR: Hindi Skill Book 1" },
+      { src: "/images/covers/my-tutor-maths-1.webp", alt: "MY TUTOR: Maths Skill Book 1" },
     ],
   },
 ];
@@ -81,7 +81,6 @@ export default function CatalogSection() {
                       alt={cover.alt}
                       fill
                       sizes="(min-width: 1024px) 20vw, 40vw"
-                      quality={90}
                       className="object-cover object-right"
                     />
                   </div>

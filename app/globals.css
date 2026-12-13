@@ -46,19 +46,22 @@ body {
   animation: marquee 16s linear infinite;
 }
 
+/* Slide only, no fade: fading the hero in would delay the largest paint. */
 @keyframes hero-in {
   from {
-    opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
 
 .animate-hero-in {
-  animation: hero-in 0.7s ease-out both;
+  animation: hero-in 0.45s ease-out both;
+}
+
+html[data-splash-seen] [data-splash] {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
